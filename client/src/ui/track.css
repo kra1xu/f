@@ -1,0 +1,20 @@
+.world { text-transform:uppercase; text-shadow:0 2px 6px #03031b }
+.eyebrow,#hints { display:flex; align-items:center; gap:10px }
+.eyebrow { font-size:14px; letter-spacing:.15em; color:#ff94b9 }
+.eyebrow button { font:28px sans-serif; padding:0 }
+.world h2 { font:italic 900 clamp(32px,4vw,82px) 'Exo 2',sans-serif; line-height:1.25 }
+.info { letter-spacing:.15em; color:#e7dffa }
+#hints { gap:22px; color:white }
+#compass {
+  width:96px; height:96px; border:2px dashed #9d95b7; border-radius:50%;
+  display:grid; place-items:center; padding:0;
+}
+.dial { position:absolute; height:86px; color:var(--accent); transform:rotate(var(--heading,0rad)) }
+.needle { font-size:28px }
+@media(max-width:1060px) { #hints { display:none } }
+@media(max-width:510px) {
+  #compass { width:64px; height:64px }
+  .dial { height:60px }
+  .needle { font-size:19px }
+  .world h2 { font-size:8vw }
+}

@@ -1,0 +1,47 @@
+#touch { display: none }
+#touch button {
+  touch-action: none;
+  pointer-events: auto;
+  border: 1px solid #ffffff63;
+  background: #17112edb;
+  color: white;
+  border-radius: 18px;
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: bold;
+  -webkit-touch-callout: none;
+}
+#touch button.pressed { background: #9c2456de; border-color: var(--accent) }
+#touch [data-control=steer] {
+  bottom: var(--bottom);
+  left: var(--x);
+  width: min(43vw, 196px);
+  height: 94px;
+  border-radius: 50px;
+  background-image: linear-gradient(#ffffff55, #ffffff55);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 80% 2px;
+}
+#touch i {
+  display: block;
+  margin: auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateX(var(--shift, 0px));
+  box-shadow: 0 0 20px #ff538c78;
+}
+.pedals, .actions { display: grid; gap: 8px; grid-template-columns: 1fr 1fr }
+.pedals { bottom: var(--bottom); right: var(--x); width: min(43vw, 220px) }
+.pedals button { min-height: 68px }
+#touch [data-control=handbrake] { grid-column: span 2; min-height: 50px }
+#touch [data-control=throttle] { border-color: #ff538c; color: #ffaec9 }
+.actions { left: var(--x); bottom: calc(var(--bottom) + 106px); width: min(43vw, 196px) }
+#touch .actions button { font-size: 10px; height: 48px }
+#drive { position:fixed; inset:0; pointer-events:none; z-index:1 }
+#touch > * { position:absolute }
+@media(any-pointer:coarse),(max-width:780px) {
+  #touch { display:block }
+}

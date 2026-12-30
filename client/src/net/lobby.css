@@ -1,0 +1,40 @@
+#online { color:var(--mint); border-color:#4bcabd }
+#lobby {
+  width:min(600px,94vw); max-height:86dvh; overflow:auto; background:#100e24; color:white;
+  border:1px solid #554467; border-radius:18px; padding:18px; line-height:1.55;
+}
+#lobby::backdrop { background:#090620bd }
+#lobby h2 { font:italic 900 28px 'Exo 2',sans-serif; margin-bottom:18px }
+#lobby h3 { margin:8px 0 }
+#lobby button,#lobby input,#lobby select { margin:4px; max-width:95%; padding:0 10px }
+#lobby input:not([type=checkbox]) {
+  border-radius:10px; background:#25203e; border:1px solid #706489; width:95%; user-select:text;
+}
+#lobby input::placeholder { color:#e4dff5 }
+#lobby details { margin:10px 0; border-top:1px solid #ffffff30 }
+#lobby label { display:inline-flex; margin:0 8px; gap:5px }
+#lobby summary { line-height:48px }
+#lobby p { margin:6px; overflow-wrap:anywhere }
+#lobby #serverStatus { color:#ffb5ce; position:sticky; top:0; background:#100e24; z-index:1 }
+#lobby #secretText { user-select:text; color:var(--mint) }
+#lobby #guest,#lobby #login,#lobby #createRoom { background:var(--accent); color:#100e24 }
+#dismiss { float:right }
+#lobby #confirmDelete { color:#ffafbe }
+#roomList button { width:95%; text-align:left }
+#roomBadge {
+  position:fixed; z-index:2; color:var(--mint); background:var(--panel); padding:6px 12px;
+  left:50%; transform:translateX(-50%); top:calc(var(--top) + 115px); border-radius:10px;
+  white-space:nowrap; pointer-events:none; font-size:12px;
+}
+@media(max-width:1300px) and (min-width:1151px) {
+  body[data-state=MENU] #session button { padding:0 12px }
+}
+@media(max-width:780px) {
+  #roomBadge { top:calc(var(--top) + 102px); max-width:128px; white-space:normal; overflow-wrap:anywhere }
+}
+@media(max-width:640px) {
+  #online { grid-column:2; grid-row:3; min-height:48px }
+  body[data-state=MENU] #career { max-width:51vw; overflow-wrap:anywhere }
+  #lobby { padding:12px }
+}
+#lobby a { color:var(--mint); display:inline-block; line-height:48px; margin:4px }

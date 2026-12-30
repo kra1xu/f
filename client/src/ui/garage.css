@@ -1,0 +1,19 @@
+#custom {
+  position:fixed; bottom:var(--bottom); left:50%; transform:translateX(-50%); text-align:center;
+  z-index:2; padding:12px; background:var(--panel); border-radius:18px;
+}
+#bodies,#paints { display:flex; justify-content:center; gap:12px; margin-bottom:13px }
+#bodies button { font:italic 900 17px 'Exo 2',sans-serif; white-space:nowrap }
+#bodies [aria-pressed=true] { border-color:var(--accent); background:#79284c }
+#paints button { background:var(--swatch); width:48px; border-radius:50%; border:3px solid #110d22 }
+#paints [aria-pressed=true] { outline:2px solid white }
+button:disabled { background:#33283e; color:#ebddff; cursor:not-allowed }
+#paintName { color:var(--mint) }
+#mute[aria-pressed=true] { border-color:var(--accent); color:var(--accent) }
+#mute[aria-pressed=false] .quiet,#mute[aria-pressed=true] .loud { display:none }
+@media(max-width:560px) {
+  #custom { width:calc(100% - 2 * var(--x)); padding:8px }
+  #paints { display:grid; grid-template-columns:repeat(4,48px) }
+  #bodies { gap:7px }
+  #bodies button { font-size:13px; white-space:normal; padding:0 7px }
+}

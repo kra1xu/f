@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#09071a">
+    <link rel="icon" href="/mark.svg">
+    <title>NIGHT SLIDE</title>
+  </head>
+  <body>
+    <canvas id="view" data-label="view"></canvas>
+    <header>
+      <h1><img src="/mark.svg" alt="">NIGHT&nbsp;<em>SLIDE</em></h1>
+      <nav><button id="language" data-word="switchTo" data-label="language"></button>
+        <button id="mute" data-label="mute">
+          <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/>
+            <path class="loud" d="M15.5 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/>
+            <path class="quiet" d="m16 9 6 6m0-6-6 6"/>
+          </svg>
+        </button>
+        <button id="options" data-label="settings" popovertarget="settings">
+          <svg viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>
+        </button>
+        <button id="screen" data-label="full">
+          <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+        </button>
+      </nav>
+    </header>
+    <section id="settings" popover data-label="settings">
+      <button id="close" popovertarget="settings" data-word="close"></button>
+      <h2 data-word="settings"></h2>
+      <details><summary data-word="help"></summary>
+        <p data-word="nav"></p><p data-word="keys"></p><p data-word="pad"></p><p data-word="touch"></p>
+      </details>
+      <label><span data-word="quality"></span><select id="quality">
+        <option data-word="auto"></option><option data-word="high"></option>
+        <option data-word="medium"></option><option data-word="low"></option>
+      </select></label>
+      <label><span data-word="reduce"></span><input id="reduce" type="checkbox"></label>
+      <label><span data-word="assist"></span><input id="assist" type="checkbox"></label>
+      <details><summary data-word="audio"></summary><div id="mix"></div></details>
+      <label><span data-word="falling"></span><input id="snow" type="checkbox"></label>
+      <label for="brightness"><span data-word="brightness"></span><output id="level">100%</output></label>
+      <input type="range" min="0" max="150" value="100" step="5" id="brightness">
+      <label><span data-word="compass"></span><input id="showCompass" type="checkbox" checked></label>
+      <label><span data-word="hints"></span><input id="showHints" type="checkbox" checked></label>
+      <button id="resetData" data-word="resetData"></button>
+      <div id="confirm" hidden><p data-word="erase"></p>
+        <button id="cancel" data-word="cancel"></button><button id="erase" data-word="resetData"></button>
+      </div>
+    </section>
+    <aside id="saveWarning" role="status" hidden></aside>
+    <section id="career" hidden><strong id="rank"></strong><span id="personal"></span></section>
+    <section id="session">
+      <output id="clock" aria-live="off" hidden></output>
+      <select id="mode" data-label="mode">
+        <option value="freeDrive" data-word="freeDrive"></option>
+        <option value="scoreAttack" data-word="scoreAttack"></option>
+        <option value="timeTrial" data-word="timeTrial"></option>
+      </select>
+      <select id="time" data-label="time">
+        <option data-word="day"></option><option data-word="dawn"></option>
+        <option selected data-word="dusk"></option><option data-word="night"></option>
+      </select>
+      <button id="garage" data-word="garage" hidden></button>
+      <button id="solo" data-word="solo" hidden></button>
+      <button id="pause" data-word="pause" hidden></button>
+      <button id="restart" data-word="restart" hidden></button>
+      <button id="finish" data-word="finish" hidden></button>
+      <button id="menu" data-word="menu" hidden></button>
+    </section>
+    <section id="custom" hidden>
+      <div id="bodies"></div><div id="paints"></div><span id="paintName"></span>
+    </section>
+    <section id="summary"><div id="count" role="status"></div><div id="report" hidden></div></section>
+    <section id="drive" hidden>
+      <div id="route"><span id="direction">↑</span><span id="progress"></span></div>
+      <canvas id="map" width="300" height="300" data-label="map"></canvas>
+      <div id="scoreboard" hidden>
+        <strong id="banked"></strong><span id="chain"></span>
+        <progress id="grace" max="1" value="0" data-label="chain"></progress>
+      </div>
+      <div id="dash">
+        <strong id="speed">0</strong> <span data-word="speed"></span> · <span data-word="gear"></span> <b id="gear"></b>
+        <div><span data-word="angle"></span> <span id="angle"></span> <progress max="100" value="0" id="slip" data-label="angle"></progress></div>
+      </div>
+      <div id="shortcuts" data-word="keys"></div>
+      <div id="touch">
+        <button data-control="steer" data-label="controls"><i></i></button>
+        <div class="pedals">
+          <button data-control="handbrake" data-word="handbrake"></button>
+          <button data-control="brake" data-word="brake"></button>
+          <button data-control="throttle" data-word="gas"></button>
+        </div>
+        <div class="actions">
+          <button data-control="reset" data-word="reset"></button>
+          <button data-control="camera" data-word="camera"></button>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <section class="world">
+        <div class="eyebrow"><span id="trackIndex"></span>
+          <button id="prev" data-label="prev">‹</button><button id="next" data-label="next">›</button>
+        </div>
+        <h2 id="trackName" aria-live="polite"></h2>
+        <div class="info"><span id="surface"></span> / <span id="spacing"></span></div>
+      </section>
+      <div id="hints"><span data-word="orbit"></span><span data-word="zoom"></span>
+        <button id="reset" data-word="center"></button>
+      </div>
+      <button id="compass" data-label="center"><span class="dial" data-word="north"></span><span class="needle">▲</span></button>
+    </footer>
+    <output id="toast" hidden></output>
+    <section id="error" role="alert" hidden><p id="message"></p><button id="retry" data-word="retry"></button></section>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

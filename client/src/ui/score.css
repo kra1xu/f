@@ -1,0 +1,80 @@
+#career,#scoreboard,#route,#dash,#shortcuts,#map {
+  position:fixed; z-index:1; background:var(--panel); padding:10px 14px; border-radius:12px;
+}
+#career,#scoreboard { display:grid; gap:5px; border-left:3px solid var(--accent); left:var(--x) }
+#career { top:calc(var(--top) + 68px) }
+#scoreboard,#map { top:var(--top) }
+#map { right:var(--x); width:clamp(124px,12vw,190px); padding:0 }
+#rank,#chain,#report,#gear { color:var(--mint) }
+#report { font-size:clamp(14px,2vw,24px) }
+#banked { font:italic 900 29px 'Exo 2',sans-serif }
+progress { height:10px; width:100%; accent-color:var(--accent) }
+#route,#dash,#shortcuts { left:50%; transform:translateX(-50%); white-space:nowrap; text-align:center }
+#route { display:flex; gap:10px; align-items:center; top:calc(var(--top) + 58px) }
+#direction { font-size:22px; color:var(--mint) }
+#dash { bottom:calc(var(--bottom) + 48px) }
+#speed { font:italic 900 46px 'Exo 2',sans-serif }
+#slip { width:92px }
+#shortcuts { bottom:var(--bottom); font-size:13px }
+@media(max-width:1150px) {
+  #career { top:calc(var(--top) + 120px) }
+}
+@media(any-pointer:coarse),(max-width:780px) {
+  #shortcuts { display:none }
+  #dash { bottom:var(--bottom) }
+  #speed { font-size:27px }
+}
+@media(max-width:780px) {
+  #dash { bottom:calc(var(--bottom) + 170px) }
+  #scoreboard,#map { top:calc(var(--top) + 99px) }
+  #scoreboard { padding:6px 9px; font-size:12px }
+  #banked { font-size:20px }
+  #map { width:86px }
+  #route { padding:4px 10px; top:calc(var(--top) + 55px) }
+  #toast { top:calc(var(--top) + 190px) }
+}
+@media(max-width:640px) {
+  #career { top:calc(var(--top) + 174px); font-size:12px; padding:6px 10px }
+  #dash { padding:4px 10px }
+}
+
+@media(max-width:640px) and (min-height:580px) {
+  #dash { top:calc(var(--top) + 190px); left:var(--x); bottom:auto; transform:none; text-align:left }
+  #slip { width:48px }
+  #toast { top:calc(var(--top) + 157px); left:auto; right:calc(var(--x) + 92px); transform:none }
+  #summary { top:43% }
+}
+
+/* Keep the centre clear for the car and split touch controls around the instruments. */
+@media(orientation:landscape) and (max-height:520px) {
+  :root { --top:max(8px,env(safe-area-inset-top)); --bottom:max(8px,env(safe-area-inset-bottom)) }
+  #session { gap:5px; font-size:12px }
+  #session button,#clock,#session select { padding:0 6px; font-size:12px }
+  #clock { line-height:44px }
+  body[data-state=MENU] #session {
+    top:calc(var(--top) + 52px); display:flex; flex-wrap:nowrap; justify-content:center;
+    width:calc(100% - 2 * var(--x));
+  }
+  body[data-state=MENU] #session > * { width:auto }
+  body[data-state=MENU] #career { top:calc(var(--top) + 106px); font-size:12px; padding:6px 9px }
+  body[data-state=MENU] #online { min-width:56px }
+  #scoreboard,#map { top:calc(var(--top) + 54px) }
+  #scoreboard { padding:5px 8px; font-size:11px; max-width:24vw; gap:2px }
+  #banked { font-size:18px }
+  #map { width:76px }
+  #route { padding:3px 6px; top:calc(var(--top) + 56px); font-size:12px }
+  #dash { padding:4px 8px; bottom:var(--bottom); font-size:12px }
+  #speed { font-size:22px }
+  #slip { width:44px }
+  #touch > * { width:min(190px,calc(50vw - var(--x) - 78px)) }
+  #touch [data-control=steer] { width:min(190px,calc(50vw - var(--x) - 78px)); height:72px }
+  #touch .actions { bottom:calc(var(--bottom) + 80px) }
+  #drive #touch button { font-size:10px; padding:0 }
+  #shortcuts { display:none }
+  #toast { top:auto; bottom:calc(var(--bottom) + 64px); font-size:11px }
+  body #roomBadge { top:calc(var(--top) + 91px); max-width:33vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  #custom { max-height:calc(100dvh - var(--bottom) - var(--top) - 110px); overflow:auto; padding:7px }
+  #bodies,#paints { gap:6px; margin-bottom:6px }
+  #count { font-size:34px }
+  #summary { top:43% }
+}
