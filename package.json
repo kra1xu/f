@@ -1,0 +1,32 @@
+{
+  "name": "night-slide",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server",
+    "shared"
+  ],
+  "engines": {
+    "node": "24.24.0"
+  },
+  "packageManager": "npm@11.21.3",
+  "scripts": {
+    "start": "node server/dist/main.js --production",
+    "dev": "npm run bundle && node server/dist/main.js --dev",
+    "typecheck": "tsc -p shared && tsc -p tsconfig.domain.json && tsc -p client && tsc -p client/offline && tsc -p tsconfig.test.json && tsc -p server",
+    "build": "npm run typecheck && npm run build -w client && npm run bundle",
+    "test": "vitest run",
+    "preview": "npm run bundle && node server/dist/main.js --preview",
+    "server": "npm run bundle && node server/dist/main.js",
+    "bundle": "esbuild server/src/main.ts --bundle --platform=node --format=esm --packages=external --alias:@night-slide/shared=./shared/src/index.ts --outfile=server/dist/main.js"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "4.1.12"
+  }
+}
